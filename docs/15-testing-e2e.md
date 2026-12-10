@@ -68,7 +68,7 @@ La PWA pinta dashboard, log, historial y cursos **offline**. No se afirma login/
 
 ## Maestro
 
-Además de Playwright, `.maestro/` tiene 5 flujos de [Maestro](https://maestro.dev) que usan la app en Chromium como una persona, en español y offline: sin sembrar `localStorage`, crean el curso desde el formulario. Los IDs del catálogo van en el comentario de cada flujo.
+Además de Playwright, `.maestro/` tiene 6 flujos de [Maestro](https://maestro.dev) que usan la app en Chromium como una persona, en español y offline: sin sembrar `localStorage`, crean el curso desde el formulario. Los IDs del catálogo van en el comentario de cada flujo.
 
 | Flujo | Comprueba |
 |-------|-----------|
@@ -77,6 +77,7 @@ Además de Playwright, `.maestro/` tiene 5 flujos de [Maestro](https://maestro.d
 | `courses.yaml` | Un curso se crea, queda seleccionado en todas las pestañas y se borra tras confirmar; Cancelar lo conserva (C-002, C-006, G-014) |
 | `log-attendance.yaml` | Pulsar un día en Registro abre la hoja de estados, y el estado elegido se ve en el día |
 | `settings.yaml` | El idioma cambia la app entera, pestañas incluidas, y se recuerda (CA-004) |
+| `delete-all-data.yaml` | "Borrar todos los datos" pide confirmación: Cancelar conserva los cursos, y Borrar todo los elimina y vuelve a Resumen, vacío también tras recargar |
 
 El curso cubre de 2026 a 2030, así que el mes en curso siempre tiene días hábiles. Las fechas se escriben como MMDDYYYY: chromedriver las teclea en orden estadounidense aunque el campo muestre dd/mm/aaaa.
 
@@ -89,13 +90,13 @@ El curso cubre de 2026 a 2030, así que el mes en curso siempre tiene días háb
 - inputText: ${END}
 ```
 
-Maestro no puede hacer scroll dentro de `ion-content`, así que lo que queda bajo el pliegue de una página (el final de Configuración) se queda fuera de estos flujos.
+Maestro no puede hacer scroll dentro de `ion-content`: un flujo solo alcanza lo que cabe en la ventana. Con interfaz, la ventana mide unos 1200×800 y el final de Configuración queda fuera. Por eso los flujos se corren headless en una ventana de 1280×1400, donde Configuración cabe entera. `--screen-size` solo vale en headless: sin `--headless`, `delete-all-data.yaml` falla.
 
 ```bash
-npm start                # en :4200
-maestro test .maestro/   # los 5 flujos
+npm start   # en :4200
+maestro test --headless --screen-size 1280x1400 .maestro/   # los 6 flujos
 ```
 
 Los agentes tienen además el servidor MCP de Maestro (`maestro` en `.mcp.json`), que arranca `scripts/maestro-mcp.mjs`: inspecciona la pantalla, corre un flujo y ayuda a escribir los nuevos. El script busca Java y el CLI, porque Maestro no arranca sin `JAVA_HOME`.
 
-Los flujos de Maestro no están en CI, que sigue corriendo Playwright. Comprobado el 18 de noviembre de 2026: los 5 pasan en local.
+CI corre los 6 flujos en el job `maestro` de `test.yml`, junto a Playwright, con el mismo comando ([CI](./16-testing-ci.md)). Comprobado el 10 de diciembre de 2026: los 6 pasan en local.

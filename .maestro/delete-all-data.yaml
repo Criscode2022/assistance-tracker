@@ -1,0 +1,51 @@
+# Configuración's danger zone: "Borrar todos los datos" asks first. Cancelar keeps every course,
+# and Borrar todo deletes them all and sends the app back to Resumen, empty after a reload too.
+# The button sits about 1000px down Configuración, inside ion-content's scroller, which Maestro's
+# web driver can't scroll. A headed run (a 1200×800 window) never sees it, so this flow needs a tall
+# headless window: maestro test --headless --screen-size 1280x1400 .maestro/
+url: http://localhost:4200
+name: Delete all data
+tags:
+  - settings
+  - tall-window
+---
+- launchApp:
+    clearState: true
+- runFlow:
+    file: subflows/create-course.yaml
+    env:
+      NAME: Diseño
+      START: "01052026"
+      END: "12182030"
+- runFlow:
+    file: subflows/create-course.yaml
+    env:
+      NAME: Redes
+      START: "01052026"
+      END: "12182030"
+- assertVisible: "Diseño"
+- assertVisible: "Redes"
+
+- openLink: http://localhost:4200/config
+- assertVisible: "Zona de peligro"
+- tapOn: "\\s*Borrar todos los datos\\s*"
+- assertVisible: "Se eliminarán todos los cursos.*"
+- tapOn: "\\s*Cancelar\\s*"
+- assertNotVisible: "Se eliminarán todos los cursos.*"
+- openLink: http://localhost:4200/courses
+- assertVisible: "Diseño"
+- assertVisible: "Redes"
+
+- openLink: http://localhost:4200/config
+- tapOn: "\\s*Borrar todos los datos\\s*"
+- assertVisible: "Se eliminarán todos los cursos.*"
+- tapOn:
+    text: "\\s*Borrar todo\\s*"
+    rightOf: "\\s*Cancelar\\s*"
+- assertVisible: "Sin cursos"
+- assertVisible: "Crea tu primer curso para comenzar"
+- openLink: http://localhost:4200/courses
+- assertNotVisible: "Diseño"
+- assertNotVisible: "Redes"
+- openLink: http://localhost:4200/dashboard
+- assertVisible: "Sin cursos"

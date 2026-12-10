@@ -1,6 +1,5 @@
 # Configuración: the language switch turns the whole app into English and back, tabs included.
-# Catalog: CA-004. "Borrar todos los datos" is at the bottom of the page, inside ion-content's
-# scroller, which Maestro's web driver can't scroll, so it isn't covered here.
+# Catalog: CA-004. "Borrar todos los datos" has its own flow, delete-all-data.yaml.
 url: http://localhost:4200
 name: Settings
 tags:
