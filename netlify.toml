@@ -9,13 +9,13 @@
 # catch-all so they take precedence.
 [[redirects]]
   from = "/__neon-auth/*"
-  to = "https://ep-dry-moon-ajlezs4h.neonauth.c-3.us-east-2.aws.neon.tech/neondb/auth/:splat"
+  to = "https://ep-blue-feather-bo91729p.neonauth.c-11.us-east-2.aws.neon.tech/neondb/auth/:splat"
   status = 200
   force = true
 
 [[redirects]]
   from = "/__neon-data/*"
-  to = "https://ep-dry-moon-ajlezs4h.apirest.c-3.us-east-2.aws.neon.tech/neondb/rest/v1/:splat"
+  to = "https://ep-blue-feather-bo91729p.apirest.c-11.us-east-2.aws.neon.tech/neondb/rest/v1/:splat"
   status = 200
   force = true
 

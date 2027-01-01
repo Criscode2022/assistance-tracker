@@ -14,7 +14,7 @@ Browser / PWA Ionic (Angular 21)
 Same-origin  /__neon-auth/*  y  /__neon-data/*
     │  (Netlify reverse proxy)
     ▼
-Neon Auth  +  Neon Data API  ──►  Postgres (proyecto wild-breeze-65639945)
+Neon Auth  +  Neon Data API  ──►  Postgres (proyecto blue-frog-85385898)
 ```
 
 ## Capas

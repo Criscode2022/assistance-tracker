@@ -37,7 +37,7 @@ title: Deploy Netlify
 
 ## Variables
 
-En producción las URLs de Auth/Data van **same-origin** (`environment.prod.ts`). El proyecto Neon (`wild-breeze-65639945`) se configura en el dashboard de Neon; no hay `DATABASE_URL` en el cliente.
+En producción las URLs de Auth/Data van **same-origin** (`environment.prod.ts`). El proyecto Neon (`blue-frog-85385898`) se configura en el dashboard de Neon; no hay `DATABASE_URL` en el cliente.
 
 ## Smoke
 

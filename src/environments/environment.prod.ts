@@ -6,5 +6,5 @@ export const environment = {
   // absolute URL against window.location.origin in NeonService.
   neonAuthUrl: '/__neon-auth',
   neonDataApiUrl: '/__neon-data',
-  neonProjectId: 'wild-breeze-65639945',
+  neonProjectId: 'blue-frog-85385898',
 };
